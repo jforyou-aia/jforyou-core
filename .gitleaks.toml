@@ -1,0 +1,135 @@
+title = "JForYou Core gitleaks config"
+
+[extend]
+# Extend the default gitleaks rules
+useDefault = true
+
+# ── AWS ───────────────────────────────────────────────────────────────────────
+
+[[rules]]
+id = "jforyou-aws-access-key"
+description = "JForYou: AWS Access Key"
+regex = '''(?i)(?:AKIA|ASIA)[0-9A-Z]{16}'''
+tags = ["jforyou", "aws", "secret"]
+
+[[rules]]
+id = "jforyou-aws-secret-key"
+description = "JForYou: AWS Secret Key"
+regex = '''(?i)aws.{0,20}(?:secret|access).{0,20}(?:key|token).{0,20}[=:].{0,5}[a-z0-9\/\+]{40}'''
+tags = ["jforyou", "aws", "secret"]
+
+# ── GitHub ────────────────────────────────────────────────────────────────────
+
+[[rules]]
+id = "jforyou-github-classic-pat"
+description = "JForYou: GitHub Personal Access Token (classic)"
+regex = '''ghp_[0-9a-zA-Z]{36,251}'''
+tags = ["jforyou", "github", "pat", "secret"]
+
+[[rules]]
+id = "jforyou-github-fine-grained-pat"
+description = "JForYou: GitHub Fine-Grained Personal Access Token"
+regex = '''github_pat_[0-9a-zA-Z]{82,251}'''
+tags = ["jforyou", "github", "pat", "secret"]
+
+[[rules]]
+id = "jforyou-github-oauth"
+description = "JForYou: GitHub OAuth Access Token"
+regex = '''gho_[0-9a-zA-Z]{36,251}'''
+tags = ["jforyou", "github", "oauth", "secret"]
+
+[[rules]]
+id = "jforyou-github-app-token"
+description = "JForYou: GitHub App Installation Token"
+regex = '''ghs_[0-9a-zA-Z]{36,251}'''
+tags = ["jforyou", "github", "app", "secret"]
+
+[[rules]]
+id = "jforyou-github-user-to-server"
+description = "JForYou: GitHub User-to-Server Token"
+regex = '''ghu_[0-9a-zA-Z]{36,251}'''
+tags = ["jforyou", "github", "token", "secret"]
+
+[[rules]]
+id = "jforyou-github-refresh-token"
+description = "JForYou: GitHub Refresh Token"
+regex = '''ghr_[0-9a-zA-Z]{36,251}'''
+tags = ["jforyou", "github", "token", "secret"]
+
+# ── Supabase ──────────────────────────────────────────────────────────────────
+
+[[rules]]
+id = "jforyou-supabase-service-role"
+description = "JForYou: Supabase Service Role Key"
+regex = '''(?i)service_role.{0,10}[=:].{0,5}[a-z0-9_\-]{40,}'''
+tags = ["jforyou", "supabase", "service-role", "secret"]
+
+[[rules]]
+id = "jforyou-supabase-anon-key"
+description = "JForYou: Supabase Anon Key"
+regex = '''(?i)sb[p]_[a-z0-9_\-]{40,}'''
+tags = ["jforyou", "supabase", "anon", "secret"]
+
+# sbp_ Supabase prefix format
+[[rules]]
+id = "jforyou-supabase-sbp-key"
+description = "JForYou: Supabase Key (sbp_ prefix)"
+regex = '''sbp_[a-zA-Z0-9_\-\.]{30,200}'''
+tags = ["jforyou", "supabase", "key", "secret"]
+
+[[rules]]
+id = "jforyou-supabase-jwt"
+description = "JForYou: Supabase JWT in config"
+regex = '''(?i)(?:supabase|gotrue).{0,20}(?:jwt|secret|key).{0,20}[=:].{0,5}[a-z0-9_\-\.]{40,}'''
+tags = ["jforyou", "supabase", "jwt", "secret"]
+
+# ── Vercel ────────────────────────────────────────────────────────────────────
+
+[[rules]]
+id = "jforyou-vercel-token"
+description = "JForYou: Vercel Token"
+regex = '''(?i)vercel.{0,20}(?:token|key).{0,20}[=:].{0,5}[a-z0-9]{24,}'''
+tags = ["jforyou", "vercel", "token", "secret"]
+
+# ── Generic / Environment ─────────────────────────────────────────────────────
+
+[[rules]]
+id = "jforyou-env-database-url"
+description = "JForYou: Database URL in config"
+regex = '''(?:postgres|mysql|mongodb)\:\/\/.{0,30}:.{0,30}@'''
+tags = ["jforyou", "database", "url", "secret"]
+
+[[rules]]
+id = "jforyou-private-key"
+description = "JForYou: Private Key block"
+regex = '''-----BEGIN\s?(?:RSA|DSA|EC|OPENSSH|PRIVATE)\s?KEY-----'''
+tags = ["jforyou", "crypto", "key", "secret"]
+
+# ── JForYou-specific internal patterns ────────────────────────────────────────
+
+[[rules]]
+id = "jforyou-internal-api-key"
+description = "JForYou: Internal JForYou API Key pattern"
+regex = '''(?i)(?:JFYo|jfoy)_[0-9a-zA-Z_\-]{16,64}'''
+tags = ["jforyou", "internal", "api-key", "secret"]
+
+# ── Allowlist ─────────────────────────────────────────────────────────────────
+
+[allowlist]
+description = "Known safe values and test fixtures"
+paths = [
+    # Test fixtures and examples
+    '''.*\.test\.(ts|tsx|js|jsx)$''',
+    '''.*\.spec\.(ts|tsx|js|jsx)$''',
+    '''.*__tests__/.*''',
+    # Documentation with example tokens
+    '''.*README\.md$''',
+    # Node modules and build output
+    '''node_modules/.*''',
+    '''\.next/.*''',
+    '''dist/.*''',
+    # Git data
+    '''\.git/.*''',
+    # Gitleaks config itself
+    '''\.gitleaks\.toml$''',
+]
