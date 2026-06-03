@@ -2,12 +2,7 @@ repos:
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.18.2
     hooks:
-      - id: gitleaks
-        name: Gitleaks - detect secrets
-        description: Scan staged changes for hardcoded secrets using Gitleaks
-        entry: gitleaks protect --staged --verbose
-        language: system
-        pass_filenames: false
+      - id: gitleaks-docker
 
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v4.6.0
