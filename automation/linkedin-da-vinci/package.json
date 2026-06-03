@@ -1,0 +1,26 @@
+{
+  "name": "@jforyou/linkedin-da-vinci",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Secure programmatic login bootstrap for the DaVinci LinkedIn account. Wraps Puppeteer/Playwright with a vault-backed session store and a renewal flow.",
+  "type": "commonjs",
+  "main": "src/browser.js",
+  "bin": {
+    "da-vinci-run": "bin/run.js",
+    "da-vinci-renew": "bin/renew.js",
+    "da-vinci-lint-secrets": "bin/lint-secrets.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "lint": "node bin/lint-secrets.js",
+    "renew": "node bin/renew.js",
+    "run": "node bin/run.js",
+    "test": "node test/run-tests.js"
+  },
+  "optionalDependencies": {
+    "playwright": "^1.40.0",
+    "puppeteer": "^22.0.0"
+  }
+}

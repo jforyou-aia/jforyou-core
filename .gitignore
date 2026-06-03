@@ -1,0 +1,42 @@
+# JForYou — JForYou Core
+# See: https://github.com/jforyou-aia/jforyou-core
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Local Node / JS
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+.tmp/
+tmp-*
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+**/.env
+**/.env.local
+
+# DaVinci LinkedIn automation
+# Vault file: never commit. Even the placeholder file is excluded.
+automation/**/vault/
+automation/**/vault/*
+!**/vault/.gitkeep
+automation/**/*.vault
+automation/**/*.vault.json
+automation/**/*.session.json
+automation/**/da-vinci.session.json
+
+# Logs
+automation/**/logs/
+automation/**/*.log
+!automation/**/logs/.gitkeep
