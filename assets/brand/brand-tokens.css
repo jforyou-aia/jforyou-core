@@ -1,0 +1,21 @@
+:root {
+  --black: #0B0B0B;
+  --slate: #1E293B;
+  --slate-2: #263345;
+  --blue: #2563EB;
+  --blue-glow: rgba(37, 99, 235, 0.18);
+  --blue-border: rgba(37, 99, 235, 0.35);
+  --white: #FFFFFF;
+  --muted: rgba(255, 255, 255, 0.45);
+  --border: rgba(255, 255, 255, 0.07);
+  --border-2: rgba(255, 255, 255, 0.12);
+
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  --brand-bg: var(--black);
+  --brand-surface: var(--slate);
+  --brand-accent: var(--blue);
+  --brand-text: var(--white);
+  --brand-muted: var(--muted);
+}

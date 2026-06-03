@@ -1,0 +1,17 @@
+@import "./brand-tokens.css";
+
+@theme inline {
+  --color-brand-black: var(--black);
+  --color-brand-slate: var(--slate);
+  --color-brand-slate-2: var(--slate-2);
+  --color-brand-blue: var(--blue);
+  --color-brand-blue-glow: var(--blue-glow);
+  --color-brand-blue-border: var(--blue-border);
+  --color-brand-white: var(--white);
+  --color-brand-muted: var(--muted);
+  --color-brand-border: var(--border);
+  --color-brand-border-2: var(--border-2);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+}
