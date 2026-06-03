@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog J For You | Tecnologia, Infraestrutura e Segurança</title>
+<meta name="description" content="Consultoria de TI com entrega do início ao fim. Artigos sobre infraestrutura, segurança, cloud e presença digital para empresas que não aceitam meio-termo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{--black:#0B0B0B;--slate:#1E293B;--slate2:#263345;--blue:#2563EB;--blue-glow:rgba(37,99,235,0.18);--blue-border:rgba(37,99,235,0.35);--white:#FFFFFF;--muted:rgba(255,255,255,0.45);--border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.12)}
+  html{scroll-behavior:smooth}
+  body{background:var(--black);color:var(--white);font-family:'Inter',sans-serif;font-size:15px;line-height:1.65}
+  .wrap{max-width:900px;margin:0 auto;padding:0 32px}
+  header{padding:48px 0 40px;border-bottom:1px solid var(--border)}
+  .logo{display:flex;align-items:center;gap:14px}
+  .logo-text{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;letter-spacing:-.025em;line-height:1}
+  .logo-text span{color:var(--blue)}
+  .logo-sub{font-size:10px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-top:4px}
+  .eyebrow{font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:16px}
+  h1{font-family:'Syne',sans-serif;font-size:clamp(36px,6vw,56px);font-weight:800;line-height:.96;letter-spacing:-.03em;margin-bottom:40px}
+  h2{font-family:'Syne',sans-serif;font-size:26px;font-weight:700;line-height:1.15;margin-bottom:16px}
+  .sub{font-size:17px;font-weight:300;color:rgba(255,255,255,.65);line-height:1.55;max-width:540px;margin-bottom:48px}
+  .card{background:var(--slate);border:1px solid var(--border);border-radius:14px;padding:28px;margin-bottom:16px;display:block;text-decoration:none;color:inherit;transition:border-color .2s}
+  .card:hover{border-color:var(--blue-border)}
+  .card-tag{display:inline-block;background:var(--blue-glow);color:#93b8ff;border:1px solid var(--blue-border);border-radius:100px;padding:3px 10px;font-size:10.5px;font-weight:500;margin-bottom:12px}
+  .card h3{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-bottom:8px;color:var(--white)}
+  .card p{font-size:13.5px;color:rgba(255,255,255,.6);line-height:1.55}
+  .card-meta{font-size:11px;color:var(--muted);margin-top:12px}
+  footer{padding:48px 0;border-top:1px solid var(--border);text-align:center}
+  .tagline{font-family:'Inter',sans-serif;font-size:13px;font-style:italic;color:var(--muted)}
+  .tagline strong{color:var(--blue)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="/" style="text-decoration:none;color:inherit">
+      <div class="logo">
+        <svg width="28" height="32" viewBox="0 0 64 72" fill="none">
+          <rect x="30" y="4" width="14" height="46" rx="7" fill="#2563EB"/>
+          <path d="M37 50 Q37 68 19 68 Q6 68 6 55" stroke="#2563EB" stroke-width="14" stroke-linecap="round" fill="none"/>
+          <circle cx="6" cy="55" r="9" fill="#2563EB"/>
+          <circle cx="6" cy="55" r="3.5" fill="#0B0B0B"/>
+        </svg>
+        <div>
+          <div class="logo-text">J <span>FOR YOU</span></div>
+          <div class="logo-sub">Blog</div>
+        </div>
+      </div>
+    </a>
+  </div>
+</header>
+
+<section style="padding:72px 0">
+  <div class="wrap">
+    <p class="eyebrow">Artigos</p>
+    <h1>Tecnologia, infraestrutura<br>e segurança na prática</h1>
+    <p class="sub">Conteúdo direto sobre os desafios reais de TI corporativa. Sem jargão, sem enrolação — do diagnóstico à entrega.</p>
+
+    <a href="consultoria-ti-sp.html" class="card">
+      <span class="card-tag">Consultoria TI</span>
+      <h3>Consultoria TI em São Paulo: Por que sua empresa precisa de um parceiro de verdade</h3>
+      <p>Infraestrutura, segurança e cloud para empresas que não aceitam meio-termo. Diagnóstico gratuito e entrega do início ao fim.</p>
+      <div class="card-meta">Palavra-chave: consultoria TI São Paulo · Alta intenção</div>
+    </a>
+
+    <a href="implantacao-active-directory.html" class="card">
+      <span class="card-tag">Active Directory</span>
+      <h3>Implantação de Active Directory: Guia completo para empresas em crescimento</h3>
+      <p>Planejamento, topologia, segurança e boas práticas para uma implantação profissional de AD que não vira dor de cabeça.</p>
+      <div class="card-meta">Palavra-chave: implantação Active Directory · Alta intenção</div>
+    </a>
+
+    <a href="seguranca-pme.html" class="card">
+      <span class="card-tag">Segurança</span>
+      <h3>Segurança da Informação para PMEs: Como proteger sua empresa sem gastar fortunas</h3>
+      <p>Firewall, gestão de identidades e backup — os três pilares da segurança para pequenas e médias empresas com orçamento enxuto.</p>
+      <div class="card-meta">Palavra-chave: consultoria segurança informação · Alta intenção</div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="tagline"><strong>Do início ao fim, com qualidade.</strong></p>
+    <p style="font-size:11px;color:var(--muted);margin-top:12px">J For You — Consultoria de Tecnologia · <a href="mailto:contato@jforyou.com.br" style="color:var(--muted)">contato@jforyou.com.br</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

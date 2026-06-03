@@ -1,0 +1,49 @@
+<svg width="1584" height="396" viewBox="0 0 1584 396" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0B0B0B"/>
+      <stop offset="60%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#1a2d4a"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="transparent"/>
+      <stop offset="100%" stop-color="rgba(37,99,235,0.08)"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1584" height="396" fill="url(#bg)"/>
+
+  <!-- Decorative glow layer -->
+  <rect x="950" y="0" width="634" height="396" fill="url(#glow)"/>
+
+  <!-- Vertical accent line -->
+  <line x1="1491" y1="37" x2="1491" y2="358" stroke="rgba(37,99,235,0.3)" stroke-width="1"/>
+
+  <!-- J Mark logo -->
+  <g transform="translate(120, 148)">
+    <rect x="30" y="4" width="14" height="46" rx="7" fill="#2563EB"/>
+    <path d="M37 50 Q37 68 19 68 Q6 68 6 55" stroke="#2563EB" stroke-width="14" stroke-linecap="round" fill="none"/>
+    <circle cx="6" cy="55" r="9" fill="#2563EB"/>
+    <circle cx="6" cy="55" r="3.5" fill="#0B0B0B"/>
+  </g>
+
+  <!-- Wordmark -->
+  <g transform="translate(210, 148)">
+    <text font-family="Syne, sans-serif" font-size="36" font-weight="800" fill="#FFFFFF" letter-spacing="-1">J</text>
+    <text font-family="Syne, sans-serif" font-size="36" font-weight="800" fill="#2563EB" letter-spacing="-1" x="32">FOR YOU</text>
+  </g>
+
+  <!-- Subtitle -->
+  <text x="214" y="210" font-family="Inter, sans-serif" font-size="14" font-weight="400" fill="rgba(255,255,255,0.45)" letter-spacing="2.8" text-transform="uppercase">
+    Tech Lead · Infraestrutura · Segurança · Digital
+  </text>
+
+  <!-- Tagline -->
+  <g transform="translate(1530, 170)">
+    <text font-family="Inter, sans-serif" font-size="14" font-style="italic" fill="rgba(255,255,255,0.45)" text-anchor="end">
+      <tspan x="0" dy="0">Do início ao fim,</tspan>
+      <tspan x="0" dy="20">com qualidade.</tspan>
+    </text>
+  </g>
+</svg>
