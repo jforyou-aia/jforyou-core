@@ -23,7 +23,7 @@ INSERT INTO activity_statuses (slug, label) VALUES
 
 CREATE TABLE activities (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  user_id UUID NOT NULL DEFAULT auth.uid() REFERENCES auth.users(id) ON DELETE CASCADE,
   title TEXT NOT NULL,
   description TEXT,
   activity_date DATE NOT NULL,
@@ -39,7 +39,7 @@ CREATE INDEX idx_activities_user_date ON activities (user_id, activity_date DESC
 
 CREATE TABLE timesheet_entries (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  user_id UUID NOT NULL DEFAULT auth.uid() REFERENCES auth.users(id) ON DELETE CASCADE,
   activity_id UUID REFERENCES activities(id) ON DELETE SET NULL,
   description TEXT NOT NULL,
   entry_date DATE NOT NULL DEFAULT CURRENT_DATE,
@@ -56,6 +56,22 @@ CREATE TABLE timesheet_entries (
 );
 
 CREATE INDEX idx_timesheet_user_date ON timesheet_entries (user_id, entry_date DESC);
+
+CREATE OR REPLACE FUNCTION handle_updated_at()
+RETURNS TRIGGER AS $$
+BEGIN
+  NEW.updated_at = now();
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER set_activities_updated_at
+  BEFORE UPDATE ON activities
+  FOR EACH ROW EXECUTE FUNCTION handle_updated_at();
+
+CREATE TRIGGER set_timesheet_entries_updated_at
+  BEFORE UPDATE ON timesheet_entries
+  FOR EACH ROW EXECUTE FUNCTION handle_updated_at();
 
 ALTER TABLE activities ENABLE ROW LEVEL SECURITY;
 ALTER TABLE timesheet_entries ENABLE ROW LEVEL SECURITY;
